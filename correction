@@ -1,0 +1,42 @@
+Point 7 names the wrong models and region.
+
+The design uses GPT-6 Luna (with GPT-6 Sol as a fallback), not GPT-4.1 or o-series.
+The model runs in South India. The data stays in Central India.
+The list of services leaves out several the use cases depend on:
+Azure AI Face (UC8)
+Speech (UC7 voice)
+Translator (UC5 regional languages)
+Azure AI Content Safety
+Azure Communication Services for WhatsApp
+"Seamex or Microsoft Azure tenant" should be "the Seamex Azure tenant".
+Suggested wording:
+
+The Gen AI services used are limited to Azure OpenAI (GPT-6 Luna, with GPT-6 Sol where quality requires it), Azure AI Foundry, Azure AI Search, Document Intelligence, Azure AI Face, Speech, Translator and Content Safety, deployed in the Seamex Azure tenant on a private network. Data is stored in Central India and processed by the model in South India. No public or consumer AI tools or unlisted models will be used, and any change of model or service goes through the agreed change control process.
+
+15d (4 weeks of hypercare) contradicts the development assumptions. Item 25 of the Word document says cut-over and hypercare after UAT are not in the estimate, and the 150 man-month plan ends at UAT sign-off. Choose one of these:
+
+Remove hypercare from 15d.
+Keep it, and add about 4 weeks and 3–4 man-months to the plan, then update the Word document.
+The numbering jumps from 11 to 15. Check that points 12–14 really are on slide 1/2. If they aren't, renumber.
+
+Tighten
+
+Points 3, 10 and 11 overlap, all saying "no training on Seamex data". Point 3 also reads oddly. You could drop point 3 and keep 10 and 11.
+Point 5: "solely responsible for the security and privacy of data" is a lot to put on Seamex when EY builds the private endpoints, PII masking and so on. Something like this is safer: "Seamex, as data fiduciary, remains responsible for the lawful basis and consent for data sent to Gen AI services; EY will implement the security controls agreed in the design."
+Missing Gen AI points worth adding
+
+Heading	Suggested text
+Human in the loop	Gen AI outputs are recommendations. Scores, approvals, fraud flags and talent decisions are always confirmed by a person.
+Non-deterministic outputs	The same input can give different outputs. Accuracy targets are agreed during design and measured in UAT, not guaranteed.
+Model versions	Microsoft updates model versions on its own schedule. Moving to a newer version is handled through change control.
+Capacity and quota	Response times depend on the Azure OpenAI quota and regional capacity, which Microsoft allocates.
+Face verification	UC8 depends on Microsoft granting Limited Access approval for Azure AI Face. Accuracy varies with lighting, camera and device.
+Languages	Quality in Hindi and regional languages may be lower than in English. Source policies remain in English.
+Fairness	Protected attributes are excluded from scoring and matching. Bias testing is done on test data before go-live.
+Regulatory change	Changes to DPDP rules or biometric regulation after design sign-off are handled through change control.
+Cosmetic
+
+Remove the orange "To be validated by Harsh" tag before the slide goes out.
+Fix "Seamex ," (stray space before the comma) and expand "mgmt." in 15h.
+Items 15f–h are standard audit-independence wording, which is fine if ABG is an EY audit client. If it isn't, they can go.
+I can make these changes as a revised slide or a Word document
